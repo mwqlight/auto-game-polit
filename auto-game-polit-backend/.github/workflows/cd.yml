@@ -1,0 +1,59 @@
+name: CD Pipeline
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  deploy-backend:
+    runs-on: ubuntu-latest
+    environment: production
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up JDK 17
+      uses: actions/setup-java@v3
+      with:
+        java-version: '17'
+        distribution: 'temurin'
+        cache: maven
+    
+    - name: Build with Maven
+      run: mvn clean package
+      
+    - name: Build Docker image
+      run: |
+        docker build -t game-politics-backend .
+        
+    - name: Deploy to server
+      run: |
+        # 这里添加实际的部署命令
+        echo "Deploying to production server..."
+        
+  deploy-frontend:
+    runs-on: ubuntu-latest
+    environment: production
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Setup Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: '18'
+        cache: 'npm'
+        cache-dependency-path: './auto-game-polit-frontend/package-lock.json'
+    
+    - name: Install dependencies
+      run: npm ci
+      working-directory: ./auto-game-polit-frontend
+      
+    - name: Build
+      run: npm run build
+      working-directory: ./auto-game-polit-frontend
+      
+    - name: Deploy to server
+      run: |
+        # 这里添加实际的部署命令
+        echo "Deploying frontend to production server..."

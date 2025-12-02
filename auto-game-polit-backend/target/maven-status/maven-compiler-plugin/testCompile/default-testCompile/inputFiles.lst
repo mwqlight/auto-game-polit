@@ -1,0 +1,3 @@
+/usr/local/share/game-space/auto-game-polit/auto-game-polit-backend/src/test/java/com/gamepolitics/cockpit/service/AiDecisionServiceTest.java
+/usr/local/share/game-space/auto-game-polit/auto-game-polit-backend/src/test/java/com/gamepolitics/cockpit/service/AiDifficultySettingServiceTest.java
+/usr/local/share/game-space/auto-game-polit/auto-game-polit-backend/src/test/java/com/gamepolitics/cockpit/service/AiPersonalityServiceTest.java
